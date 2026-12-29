@@ -29,12 +29,19 @@ def not_in_document(line: ExtractedLine, text: str) -> str | None:
 
 
 def process(path: Path, extractor: str, catalogue: Catalogue) -> IntakeResult:
-    text = read_text(path)
+    def failed(reason: str) -> IntakeResult:
+        return IntakeResult(customer=None, po_number=None, lines=[], status="review", reasons=[reason])
+
+    try:
+        text = read_text(path)
+    except OSError:
+        raise
+    except Exception as e:  # damaged files break parsers in many ways; one must not stop a batch
+        return failed(f"could not read the file: {type(e).__name__}")
     try:
         order = EXTRACTORS[extractor](text)
     except ExtractionError as e:
-        return IntakeResult(customer=None, po_number=None, lines=[], status="review",
-                            reasons=[f"extraction failed: {e}"])
+        return failed(f"extraction failed: {e}")
     lines = [match_line(line, catalogue) for line in order.lines]
     for m in lines:
         if problem := not_in_document(m.source, text):
@@ -55,7 +62,7 @@ def process(path: Path, extractor: str, catalogue: Catalogue) -> IntakeResult:
 
 
 def to_erp_payload(result: IntakeResult) -> dict:
-    if result.status != "auto":
+    if result.status not in ("auto", "approved"):
         raise ValueError("Orders in review must not be sent to the ERP")
     return {
         "customer": result.customer,

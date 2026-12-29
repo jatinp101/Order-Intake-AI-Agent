@@ -4,8 +4,8 @@ Takes messy purchase orders (emails and PDFs), extracts the lines, matches them 
 product catalogue and creates sales orders in a mock ERP. Orders with any doubtful
 line are held for a person.
 
-**Status:** the regex baseline and the LLM extractor both run. The
-pipeline does not submit orders to the ERP yet.
+**Status:** the regex baseline and the LLM extractor both run. Clear
+orders go to the mock ERP, and a person deals with the rest from the command line.
 
 ```
 email / PDF -> read text -> extract lines -> match to catalogue -> confident? -> ERP
@@ -24,6 +24,16 @@ python -m intake.pipeline data/orders/order_001.eml    # follow one order throug
 uvicorn intake.erp:app --reload                        # mock ERP, docs at /docs
 ```
 
+With the ERP running, in a second terminal:
+
+```
+python -m intake.run data/orders                       # process a folder and send clear orders
+python -m intake.review list                           # orders waiting for a person
+python -m intake.review show 2                         # why it was held, and the closest products
+python -m intake.review set 2 2 NUT-M12-ZP 12          # order 2, line 2: SKU and single items
+python -m intake.review approve 2                      # or: reject 2 "reason"
+```
+
 The LLM extractor needs `OPENAI_API_KEY` in `.env`. It uses `gpt-6-luna` unless `OPENAI_MODEL`
 is set. Document text is sent to OpenAI.
 
@@ -33,10 +43,10 @@ is set. Document text is sent to OpenAI.
 |---|---|---|---|---|
 | Regex baseline | dev | 98/149 (66%) | 23/40 | 7 |
 | Regex baseline | holdout | 59/74 (80%) | 13/20 | 5 |
-| LLM (`gpt-6-luna`) | dev | 148-149/149 (99-100%) | 24/40 | 0 |
+| LLM (`gpt-6-luna`) | dev | 147-149/149 (99-100%) | 23-24/40 | 0 |
 | LLM | holdout | | | |
 
-LLM scores are the range over three runs. 24 is the most dev orders that can go through: the
+LLM scores are the range over six runs. 24 is the most dev orders that can go through: the
 other 16 contain a line that nobody could resolve without asking the customer.
 
 **Expect lower scores on real orders.** The shorthand table in `intake/wording.py` was written
@@ -66,6 +76,9 @@ typos, box quantities, late corrections, ambiguous items and items not in the ca
 - **A product must be the only one that fits.** It needs every size and word the customer wrote.
   If several products fit, or none, a person decides. Similar is never good enough: M16 is not M12.
 - **One doubtful line holds the whole order.** A part-created order is harder to unpick.
+- **Every document is remembered** in `intake.db`, with who decided what. Running a folder again
+  skips finished documents and retries anything an ERP or OpenAI outage interrupted.
+- **A reviewer can't wave through a guess.** Each held line needs an explicit SKU and quantity.
 - **Creating an order is safe to retry.** The same PO sent twice returns the same order;
   the same PO with different lines is refused with a 409.
 - **Extracted lines are checked against the document.** A line or SKU that isn't written there,

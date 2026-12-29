@@ -44,5 +44,5 @@ class IntakeResult(BaseModel):
     customer: str | None
     po_number: str | None
     lines: list[MatchedLine]
-    status: str  # "auto" or "review"
+    status: str  # "auto", "review", or "approved" by a person
     reasons: list[str] = []
