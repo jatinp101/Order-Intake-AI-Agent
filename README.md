@@ -44,10 +44,11 @@ is set. Document text is sent to OpenAI.
 | Regex baseline | dev | 98/149 (66%) | 23/40 | 7 |
 | Regex baseline | holdout | 59/74 (80%) | 13/20 | 5 |
 | LLM (`gpt-6-luna`) | dev | 147-149/149 (99-100%) | 23-24/40 | 0 |
-| LLM | holdout | | | |
+| LLM (`gpt-6-luna`) | holdout | 69-73/74 (93-99%) | 13-14/20 | 0 |
 
-LLM scores are the range over six runs. 24 is the most dev orders that can go through: the
-other 16 contain a line that nobody could resolve without asking the customer.
+LLM scores are the range over six runs on dev and three on holdout. The most that can go through
+is 24 dev orders and 15 holdout orders: the rest contain a line that nobody could resolve without
+asking the customer. Every holdout line the LLM version got wrong was held for review, not sent.
 
 **Expect lower scores on real orders.** The shorthand table in `intake/wording.py` was written
 with the test data's templates in view, so neither split tests unseen shorthand.
