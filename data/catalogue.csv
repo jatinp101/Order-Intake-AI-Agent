@@ -1,0 +1,75 @@
+sku,description,pack_size,price_pence
+CUT-15-3M,Copper tube 15mm x 3m,10,600
+ELB-15-90,Copper end feed elbow 15mm 90 degree,25,60
+TEE-15-EQ,Copper end feed equal tee 15mm,25,90
+CPL-15-ST,Copper end feed straight coupler 15mm,25,45
+CUT-22-3M,Copper tube 22mm x 3m,10,880
+ELB-22-90,Copper end feed elbow 22mm 90 degree,25,88
+TEE-22-EQ,Copper end feed equal tee 22mm,25,132
+CPL-22-ST,Copper end feed straight coupler 22mm,25,66
+CUT-28-3M,Copper tube 28mm x 3m,10,1120
+ELB-28-90,Copper end feed elbow 28mm 90 degree,25,112
+TEE-28-EQ,Copper end feed equal tee 28mm,25,168
+CPL-28-ST,Copper end feed straight coupler 28mm,25,84
+HXB-M630-ZP,Hex bolt M6 x 30mm zinc plated,100,14
+HXB-M630-A2,Hex bolt M6 x 30mm stainless steel A2,100,14
+HXB-M650-ZP,Hex bolt M6 x 50mm zinc plated,100,20
+HXB-M650-A2,Hex bolt M6 x 50mm stainless steel A2,100,20
+HXB-M680-ZP,Hex bolt M6 x 80mm zinc plated,100,29
+HXB-M680-A2,Hex bolt M6 x 80mm stainless steel A2,100,29
+NUT-M6-ZP,Hex full nut M6 zinc plated,100,6
+WSH-M6-ZP,Flat washer M6 form A zinc plated,100,3
+NUT-M6-A2,Hex full nut M6 stainless steel A2,100,6
+WSH-M6-A2,Flat washer M6 form A stainless steel A2,100,3
+HXB-M830-ZP,Hex bolt M8 x 30mm zinc plated,100,17
+HXB-M830-A2,Hex bolt M8 x 30mm stainless steel A2,100,17
+HXB-M850-ZP,Hex bolt M8 x 50mm zinc plated,100,25
+HXB-M850-A2,Hex bolt M8 x 50mm stainless steel A2,100,25
+HXB-M880-ZP,Hex bolt M8 x 80mm zinc plated,100,37
+HXB-M880-A2,Hex bolt M8 x 80mm stainless steel A2,100,37
+NUT-M8-ZP,Hex full nut M8 zinc plated,100,8
+WSH-M8-ZP,Flat washer M8 form A zinc plated,100,4
+NUT-M8-A2,Hex full nut M8 stainless steel A2,100,8
+WSH-M8-A2,Flat washer M8 form A stainless steel A2,100,4
+HXB-M1030-ZP,Hex bolt M10 x 30mm zinc plated,100,20
+HXB-M1030-A2,Hex bolt M10 x 30mm stainless steel A2,100,20
+HXB-M1050-ZP,Hex bolt M10 x 50mm zinc plated,100,30
+HXB-M1050-A2,Hex bolt M10 x 50mm stainless steel A2,100,30
+HXB-M1080-ZP,Hex bolt M10 x 80mm zinc plated,100,45
+HXB-M1080-A2,Hex bolt M10 x 80mm stainless steel A2,100,45
+NUT-M10-ZP,Hex full nut M10 zinc plated,100,10
+WSH-M10-ZP,Flat washer M10 form A zinc plated,100,5
+NUT-M10-A2,Hex full nut M10 stainless steel A2,100,10
+WSH-M10-A2,Flat washer M10 form A stainless steel A2,100,5
+HXB-M1230-ZP,Hex bolt M12 x 30mm zinc plated,100,23
+HXB-M1230-A2,Hex bolt M12 x 30mm stainless steel A2,100,23
+HXB-M1250-ZP,Hex bolt M12 x 50mm zinc plated,100,35
+HXB-M1250-A2,Hex bolt M12 x 50mm stainless steel A2,100,35
+HXB-M1280-ZP,Hex bolt M12 x 80mm zinc plated,100,53
+HXB-M1280-A2,Hex bolt M12 x 80mm stainless steel A2,100,53
+NUT-M12-ZP,Hex full nut M12 zinc plated,100,12
+WSH-M12-ZP,Flat washer M12 form A zinc plated,100,6
+NUT-M12-A2,Hex full nut M12 stainless steel A2,100,12
+WSH-M12-A2,Flat washer M12 form A stainless steel A2,100,6
+TNE-15-50,Twin and earth cable 6242Y 1.5mm2 50m drum,1,3000
+TNE-15-100,Twin and earth cable 6242Y 1.5mm2 100m drum,1,6000
+TNE-25-50,Twin and earth cable 6242Y 2.5mm2 50m drum,1,5000
+TNE-25-100,Twin and earth cable 6242Y 2.5mm2 100m drum,1,10000
+TNE-40-50,Twin and earth cable 6242Y 4.0mm2 50m drum,1,8000
+TNE-40-100,Twin and earth cable 6242Y 4.0mm2 100m drum,1,16000
+TNE-60-50,Twin and earth cable 6242Y 6.0mm2 50m drum,1,12000
+TNE-60-100,Twin and earth cable 6242Y 6.0mm2 100m drum,1,24000
+MCB-B6-1P,MCB single pole 6A type B 6kA,12,350
+MCB-C6-1P,MCB single pole 6A type C 6kA,12,350
+MCB-B10-1P,MCB single pole 10A type B 6kA,12,350
+MCB-C10-1P,MCB single pole 10A type C 6kA,12,350
+MCB-B16-1P,MCB single pole 16A type B 6kA,12,350
+MCB-C16-1P,MCB single pole 16A type C 6kA,12,350
+MCB-B20-1P,MCB single pole 20A type B 6kA,12,350
+MCB-C20-1P,MCB single pole 20A type C 6kA,12,350
+MCB-B32-1P,MCB single pole 32A type B 6kA,12,350
+MCB-C32-1P,MCB single pole 32A type C 6kA,12,350
+CTY-200-BK,Nylon cable tie 200mm x 4.8mm black,100,4
+CTY-200-WH,Nylon cable tie 200mm x 4.8mm white,100,4
+CTY-300-BK,Nylon cable tie 300mm x 4.8mm black,100,4
+CTY-300-WH,Nylon cable tie 300mm x 4.8mm white,100,4

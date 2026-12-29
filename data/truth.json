@@ -1,0 +1,1880 @@
+[
+  {
+    "file": "order_001.eml",
+    "split": "dev",
+    "customer": "Northgate Fit-Out",
+    "po_number": "45007",
+    "format": "email-trailing",
+    "lines": [
+      {
+        "raw_text": "- Copper end feed eblow 28mm 90 degere - 75",
+        "kind": "typo",
+        "sku": "ELB-28-90",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "- HXB-M650-ZP Hex bolt M6 x 50mm zinc plated - 20",
+        "kind": "sku",
+        "sku": "HXB-M650-ZP",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "- 28mm equal tees - 2 boxes",
+        "kind": "box",
+        "sku": "TEE-28-EQ",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "- Hex blot M6 x 30mm stainless setel A2 - 25",
+        "kind": "typo",
+        "sku": "HXB-M630-A2",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "- Hex full nut M8 zinc plated - 25",
+        "kind": "clean",
+        "sku": "NUT-M8-ZP",
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_002.eml",
+    "split": "dev",
+    "customer": "Tamworth Switchgear",
+    "po_number": "45014",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "20 x HXB-M880-ZP",
+        "kind": "sku",
+        "sku": "HXB-M880-ZP",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "12 x M12 full nuts",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "12 x MCB single pole 20A type C 6kA",
+        "kind": "clean",
+        "sku": "MCB-C20-1P",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "10 x M12x50 SS bolts",
+        "kind": "shorthand",
+        "sku": "HXB-M1250-A2",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "3 boxes of M10 BZP nuts",
+        "kind": "box",
+        "sku": "NUT-M10-ZP",
+        "quantity_each": 300
+      },
+      {
+        "raw_text": "25 x Twin and earth cable 6242Y 1.5mm2 50m drum",
+        "kind": "clean",
+        "sku": "TNE-15-50",
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_003.pdf",
+    "split": "dev",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45021",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "M10 BZP washers   6 boxes",
+        "kind": "box",
+        "sku": "WSH-M10-ZP",
+        "quantity_each": 600
+      },
+      {
+        "raw_text": "6mm T&E 100m   12 each",
+        "kind": "shorthand",
+        "sku": "TNE-60-100",
+        "quantity_each": 12
+      }
+    ]
+  },
+  {
+    "file": "order_004.eml",
+    "split": "dev",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45028",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "10 x HXB-M1080-ZP",
+        "kind": "sku",
+        "sku": "HXB-M1080-ZP",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "25 x TNE-15-100 Twin and earth cable 6242Y 1.5mm2 100m drum",
+        "kind": "correction",
+        "sku": "TNE-15-100",
+        "quantity_each": 55
+      },
+      {
+        "raw_text": "10 x 10mm twin and earth 50m",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "1 x SDS drill bit set 10 piece",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 1
+      },
+      {
+        "raw_text": "50 x WSH-M8-ZP Flat washer M8 form A zinc plated",
+        "kind": "sku",
+        "sku": "WSH-M8-ZP",
+        "quantity_each": 50
+      }
+    ]
+  },
+  {
+    "file": "order_005.pdf",
+    "split": "dev",
+    "customer": "Aldwych Facilities",
+    "po_number": "45035",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "Hex bolt M6 x 80mm zinc plated   50 each",
+        "kind": "clean",
+        "sku": "HXB-M680-ZP",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "1.5mm T&E 50m   5 each",
+        "kind": "shorthand",
+        "sku": "TNE-15-50",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "M16 x 100 hex bolts BZP   2 each",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 2
+      },
+      {
+        "raw_text": "TEE-22-EQ Copper end feed equal tee 22mm   5 each",
+        "kind": "sku",
+        "sku": "TEE-22-EQ",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "WSH-M8-A2 Flat washer M8 form A stainless steel A2   25 each",
+        "kind": "sku",
+        "sku": "WSH-M8-A2",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "CTY-200-WH Nylon cable tie 200mm x 4.8mm white   20 each",
+        "kind": "sku",
+        "sku": "CTY-200-WH",
+        "quantity_each": 20
+      }
+    ]
+  },
+  {
+    "file": "order_006.eml",
+    "split": "dev",
+    "customer": "Tamworth Switchgear",
+    "po_number": "45042",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "25 M6 SS nuts",
+        "kind": "shorthand",
+        "sku": "NUT-M6-A2",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "75 15mm str couplers",
+        "kind": "shorthand",
+        "sku": "CPL-15-ST",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "a dozen Hex bolt M8 x 80mm zinc plated",
+        "kind": "clean",
+        "sku": "HXB-M880-ZP",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "75 Flat wasehr M8 form A stianless steel A2",
+        "kind": "typo",
+        "sku": "WSH-M8-A2",
+        "quantity_each": 75
+      }
+    ]
+  },
+  {
+    "file": "order_007.eml",
+    "split": "dev",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45049",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "50 x M8x50 BZP bolts",
+        "kind": "shorthand",
+        "sku": "HXB-M850-ZP",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "10 x HXB-M630-A2 Hex bolt M6 x 30mm stainless steel A2",
+        "kind": "sku",
+        "sku": "HXB-M630-A2",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "75 x M12 BZP nuts",
+        "kind": "shorthand",
+        "sku": "NUT-M12-ZP",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "20 x M8x80 BZP bolts",
+        "kind": "shorthand",
+        "sku": "HXB-M880-ZP",
+        "quantity_each": 20
+      }
+    ]
+  },
+  {
+    "file": "order_008.pdf",
+    "split": "dev",
+    "customer": "Tamworth Switchgear",
+    "po_number": "45056",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "HXB-M680-ZP Hex bolt M6 x 80mm zinc plated   5 each",
+        "kind": "sku",
+        "sku": "HXB-M680-ZP",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "CTY-300-BK Nylon cable tie 300mm x 4.8mm black   10 each",
+        "kind": "sku",
+        "sku": "CTY-300-BK",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "SDS drill bit set 10 piece   2 each",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 2
+      }
+    ]
+  },
+  {
+    "file": "order_009.eml",
+    "split": "dev",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45063",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "75 Hex full nut M8 stainless steel A2",
+        "kind": "correction",
+        "sku": "NUT-M8-A2",
+        "quantity_each": 105
+      },
+      {
+        "raw_text": "twenty M12 x 80 hex bolts",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "five MCB-C32-1P",
+        "kind": "sku",
+        "sku": "MCB-C32-1P",
+        "quantity_each": 5
+      }
+    ]
+  },
+  {
+    "file": "order_010.pdf",
+    "split": "dev",
+    "customer": "Northgate Fit-Out",
+    "po_number": "45070",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "C6 breakers SP   75 each",
+        "kind": "shorthand",
+        "sku": "MCB-C6-1P",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "Hex bolt M6 x 30mm zinc plated   25 each",
+        "kind": "clean",
+        "sku": "HXB-M630-ZP",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "MCB single ploe 32A tpye B 6kA   25 each",
+        "kind": "typo",
+        "sku": "MCB-B32-1P",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "M10x30 SS bolts   50 each",
+        "kind": "shorthand",
+        "sku": "HXB-M1030-A2",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "2.5mm T&E 50m   20 each",
+        "kind": "shorthand",
+        "sku": "TNE-25-50",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "Hex bolt M6 x 80mm staniless setel A2   75 each",
+        "kind": "typo",
+        "sku": "HXB-M680-A2",
+        "quantity_each": 75
+      }
+    ]
+  },
+  {
+    "file": "order_011.eml",
+    "split": "dev",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45077",
+    "format": "email-prose",
+    "lines": [
+      {
+        "raw_text": "4 boxes of M6x30 BZP bolts",
+        "kind": "box",
+        "sku": "HXB-M630-ZP",
+        "quantity_each": 400
+      },
+      {
+        "raw_text": "fifty M8 x 30 hex bolts",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "a dozen M12 BZP washers",
+        "kind": "shorthand",
+        "sku": "WSH-M12-ZP",
+        "quantity_each": 12
+      }
+    ]
+  },
+  {
+    "file": "order_012.eml",
+    "split": "dev",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45084",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "five MCB snigle pole 16A tpye C 6kA",
+        "kind": "typo",
+        "sku": "MCB-C16-1P",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "a dozen Hex bolt M8 x 30mm stainless steel A2",
+        "kind": "clean",
+        "sku": "HXB-M830-A2",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "25 C32 breakers SP",
+        "kind": "shorthand",
+        "sku": "MCB-C32-1P",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "4 boxes of 28mm str couplers",
+        "kind": "box",
+        "sku": "CPL-28-ST",
+        "quantity_each": 100
+      },
+      {
+        "raw_text": "five M10 flat washers",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "twenty Copper end feed elbow 28mm 90 degree",
+        "kind": "correction",
+        "sku": "ELB-28-90",
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_013.pdf",
+    "split": "dev",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45091",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "HXB-M850-A2   12 each",
+        "kind": "sku",
+        "sku": "HXB-M850-A2",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "M8x30 BZP bolts   12 each",
+        "kind": "shorthand",
+        "sku": "HXB-M830-ZP",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "MCB-B32-1P   25 each",
+        "kind": "sku",
+        "sku": "MCB-B32-1P",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "TNE-60-100 Twin and earth cable 6242Y 6.0mm2 100m drum   50 each",
+        "kind": "sku",
+        "sku": "TNE-60-100",
+        "quantity_each": 50
+      }
+    ]
+  },
+  {
+    "file": "order_014.eml",
+    "split": "dev",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45098",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "4 boxes of M6x80 SS bolts",
+        "kind": "box",
+        "sku": "HXB-M680-A2",
+        "quantity_each": 400
+      },
+      {
+        "raw_text": "2 GU10 fire rated downlight white",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 2
+      },
+      {
+        "raw_text": "twenty HXB-M1050-ZP Hex bolt M10 x 50mm zinc plated",
+        "kind": "sku",
+        "sku": "HXB-M1050-ZP",
+        "quantity_each": 20
+      }
+    ]
+  },
+  {
+    "file": "order_015.pdf",
+    "split": "dev",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45105",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "TNE-40-100 Twin and earth cable 6242Y 4.0mm2 100m drum   5 each",
+        "kind": "sku",
+        "sku": "TNE-40-100",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "WSH-M10-ZP Flat washer M10 form A zinc plated   10 each",
+        "kind": "sku",
+        "sku": "WSH-M10-ZP",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "B32 breakers SP   50 each",
+        "kind": "shorthand",
+        "sku": "MCB-B32-1P",
+        "quantity_each": 50
+      }
+    ]
+  },
+  {
+    "file": "order_016.eml",
+    "split": "dev",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45112",
+    "format": "email-trailing",
+    "lines": [
+      {
+        "raw_text": "- M12 SS nuts - 5",
+        "kind": "shorthand",
+        "sku": "NUT-M12-A2",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "- Flat wasehr M12 form A staniless steel A2 - 75",
+        "kind": "typo",
+        "sku": "WSH-M12-A2",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "- Hex full nut M6 znic plaetd - 5",
+        "kind": "typo",
+        "sku": "NUT-M6-ZP",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "- 200mm cable ties - 25",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "- TNE-15-50 Twin and earth cable 6242Y 1.5mm2 50m drum - 5",
+        "kind": "sku",
+        "sku": "TNE-15-50",
+        "quantity_each": 5
+      }
+    ]
+  },
+  {
+    "file": "order_017.eml",
+    "split": "dev",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45119",
+    "format": "email-prose",
+    "lines": [
+      {
+        "raw_text": "fifty CUT-28-3M",
+        "kind": "sku",
+        "sku": "CUT-28-3M",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "75 Hex bolt M6 x 30mm zinc plated",
+        "kind": "clean",
+        "sku": "HXB-M630-ZP",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "five 1.5mm T&E 100m",
+        "kind": "shorthand",
+        "sku": "TNE-15-100",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "a dozen M12x80 SS bolts",
+        "kind": "shorthand",
+        "sku": "HXB-M1280-A2",
+        "quantity_each": 12
+      }
+    ]
+  },
+  {
+    "file": "order_018.pdf",
+    "split": "dev",
+    "customer": "Northgate Fit-Out",
+    "po_number": "45126",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "MCB single ploe 10A tpye B 6kA   12 each",
+        "kind": "typo",
+        "sku": "MCB-B10-1P",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "M8x50 SS bolts   3 boxes",
+        "kind": "box",
+        "sku": "HXB-M850-A2",
+        "quantity_each": 300
+      }
+    ]
+  },
+  {
+    "file": "order_019.eml",
+    "split": "dev",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45133",
+    "format": "email-prose",
+    "lines": [
+      {
+        "raw_text": "75 Copper end feed elbow 28mm 90 degree",
+        "kind": "clean",
+        "sku": "ELB-28-90",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "five M8 flat washers",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 5
+      }
+    ]
+  },
+  {
+    "file": "order_020.pdf",
+    "split": "dev",
+    "customer": "Aldwych Facilities",
+    "po_number": "45140",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "M12 x 80 hex bolts   10 each",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "MCB-B16-1P MCB single pole 16A type B 6kA   50 each",
+        "kind": "sku",
+        "sku": "MCB-B16-1P",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "Hex bolt M6 x 50mm stainless steel A2   75 each",
+        "kind": "clean",
+        "sku": "HXB-M650-A2",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "M8 x 80 hex bolts   50 each",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 50
+      }
+    ]
+  },
+  {
+    "file": "order_021.eml",
+    "split": "dev",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45147",
+    "format": "email-prose",
+    "lines": [
+      {
+        "raw_text": "1 35mm copper end feed elbow",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 1
+      },
+      {
+        "raw_text": "75 Twin and earth cable 6242Y 2.5mm2 50m drum",
+        "kind": "clean",
+        "sku": "TNE-25-50",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "6 boxes of M10x80 BZP bolts",
+        "kind": "box",
+        "sku": "HXB-M1080-ZP",
+        "quantity_each": 600
+      },
+      {
+        "raw_text": "a dozen M8 flat washers",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "25 4mm twin and earth",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_022.eml",
+    "split": "dev",
+    "customer": "Tamworth Switchgear",
+    "po_number": "45154",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "ten CTY-200-BK Nylon cable tie 200mm x 4.8mm black",
+        "kind": "sku",
+        "sku": "CTY-200-BK",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "twenty Hex bolt M10 x 30mm stainless steel A2",
+        "kind": "clean",
+        "sku": "HXB-M1030-A2",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "five NUT-M6-A2 Hex full nut M6 stainless steel A2",
+        "kind": "sku",
+        "sku": "NUT-M6-A2",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "ten M16 x 100 hex bolts BZP",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "ten HXB-M880-ZP Hex bolt M8 x 80mm zinc plated",
+        "kind": "sku",
+        "sku": "HXB-M880-ZP",
+        "quantity_each": 10
+      }
+    ]
+  },
+  {
+    "file": "order_023.pdf",
+    "split": "dev",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45161",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "B6 breakers SP   4 boxes",
+        "kind": "box",
+        "sku": "MCB-B6-1P",
+        "quantity_each": 48
+      },
+      {
+        "raw_text": "C32 breakers SP   10 each",
+        "kind": "shorthand",
+        "sku": "MCB-C32-1P",
+        "quantity_each": 10
+      }
+    ]
+  },
+  {
+    "file": "order_024.eml",
+    "split": "dev",
+    "customer": "Aldwych Facilities",
+    "po_number": "45168",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "fifty MCB signle pole 20A tpye C 6kA",
+        "kind": "typo",
+        "sku": "MCB-C20-1P",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "twenty 4mm T&E 100m",
+        "kind": "shorthand",
+        "sku": "TNE-40-100",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "25 MCB sinlge ploe 10A type B 6kA",
+        "kind": "typo",
+        "sku": "MCB-B10-1P",
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_025.pdf",
+    "split": "dev",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45175",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "MCB-B20-1P MCB single pole 20A type B 6kA   50 each",
+        "kind": "sku",
+        "sku": "MCB-B20-1P",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "HXB-M680-ZP   10 each",
+        "kind": "sku",
+        "sku": "HXB-M680-ZP",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "4mm T&E 100m   50 each",
+        "kind": "shorthand",
+        "sku": "TNE-40-100",
+        "quantity_each": 50
+      }
+    ]
+  },
+  {
+    "file": "order_026.eml",
+    "split": "dev",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45182",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "1 box of 15 mil copper pipe 3m",
+        "kind": "box",
+        "sku": "CUT-15-3M",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "a dozen C6 breakers SP",
+        "kind": "shorthand",
+        "sku": "MCB-C6-1P",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "five Hex bolt M10 x 50mm zinc plated",
+        "kind": "correction",
+        "sku": "HXB-M1050-ZP",
+        "quantity_each": 10
+      }
+    ]
+  },
+  {
+    "file": "order_027.eml",
+    "split": "dev",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45189",
+    "format": "email-prose",
+    "lines": [
+      {
+        "raw_text": "fifty Copper tube 22mm x 3m",
+        "kind": "correction",
+        "sku": "CUT-22-3M",
+        "quantity_each": 80
+      },
+      {
+        "raw_text": "fifty NUT-M10-A2",
+        "kind": "sku",
+        "sku": "NUT-M10-A2",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "ten Hex bolt M8 x 80mm stainless steel A2",
+        "kind": "clean",
+        "sku": "HXB-M880-A2",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "twenty Hex blot M10 x 30mm stainless setel A2",
+        "kind": "typo",
+        "sku": "HXB-M1030-A2",
+        "quantity_each": 20
+      }
+    ]
+  },
+  {
+    "file": "order_028.pdf",
+    "split": "dev",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45196",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "Hex bolt M8 x 30mm satinless setel A2   20 each",
+        "kind": "typo",
+        "sku": "HXB-M830-A2",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "M12 x 50 hex bolts   10 each",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 10
+      }
+    ]
+  },
+  {
+    "file": "order_029.eml",
+    "split": "dev",
+    "customer": "Tamworth Switchgear",
+    "po_number": "45203",
+    "format": "email-prose",
+    "lines": [
+      {
+        "raw_text": "2 M16 x 100 hex bolts BZP",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 2
+      },
+      {
+        "raw_text": "a dozen TEE-28-EQ Copper end feed equal tee 28mm",
+        "kind": "sku",
+        "sku": "TEE-28-EQ",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "75 Hex bolt M12 x 30mm zinc plated",
+        "kind": "clean",
+        "sku": "HXB-M1230-ZP",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "ten MCB single pole 10A type B 6kA",
+        "kind": "correction",
+        "sku": "MCB-B10-1P",
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_030.pdf",
+    "split": "dev",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45210",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "22mm str couplers   12 each",
+        "kind": "shorthand",
+        "sku": "CPL-22-ST",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "Copper end feed equal tee 22mm   12 each",
+        "kind": "clean",
+        "sku": "TEE-22-EQ",
+        "quantity_each": 12
+      }
+    ]
+  },
+  {
+    "file": "order_031.eml",
+    "split": "dev",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45217",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "4 boxes of M6x30 SS bolts",
+        "kind": "box",
+        "sku": "HXB-M630-A2",
+        "quantity_each": 400
+      },
+      {
+        "raw_text": "75 x MCB single ploe 6A tpye C 6kA",
+        "kind": "typo",
+        "sku": "MCB-C6-1P",
+        "quantity_each": 75
+      }
+    ]
+  },
+  {
+    "file": "order_032.eml",
+    "split": "dev",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45224",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "5 boxes of M6 BZP washers",
+        "kind": "box",
+        "sku": "WSH-M6-ZP",
+        "quantity_each": 500
+      },
+      {
+        "raw_text": "20 x Hex bolt M12 x 30mm zinc plated",
+        "kind": "clean",
+        "sku": "HXB-M1230-ZP",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "10 x M8x30 BZP bolts",
+        "kind": "shorthand",
+        "sku": "HXB-M830-ZP",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "5 x MCB-B6-1P",
+        "kind": "sku",
+        "sku": "MCB-B6-1P",
+        "quantity_each": 5
+      }
+    ]
+  },
+  {
+    "file": "order_033.pdf",
+    "split": "dev",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45231",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "Twin and earth cable 6242Y 1.5mm2 100m drum   20 each",
+        "kind": "clean",
+        "sku": "TNE-15-100",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "Hex bolt M10 x 50mm zinc plated   12 each",
+        "kind": "clean",
+        "sku": "HXB-M1050-ZP",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "NUT-M8-A2 Hex full nut M8 stainless steel A2   10 each",
+        "kind": "sku",
+        "sku": "NUT-M8-A2",
+        "quantity_each": 10
+      }
+    ]
+  },
+  {
+    "file": "order_034.eml",
+    "split": "dev",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45238",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "fifty M8 BZP washers",
+        "kind": "shorthand",
+        "sku": "WSH-M8-ZP",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "75 M8 SS nuts",
+        "kind": "shorthand",
+        "sku": "NUT-M8-A2",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "25 HXB-M850-ZP",
+        "kind": "sku",
+        "sku": "HXB-M850-ZP",
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_035.pdf",
+    "split": "dev",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45245",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "Copper tube 15mm x 3m   5 each",
+        "kind": "clean",
+        "sku": "CUT-15-3M",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "Copper end feed straight coupler 22mm   10 each",
+        "kind": "clean",
+        "sku": "CPL-22-ST",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "B20 breakers SP   3 boxes",
+        "kind": "box",
+        "sku": "MCB-B20-1P",
+        "quantity_each": 36
+      },
+      {
+        "raw_text": "1.5mm T&E 100m   10 each",
+        "kind": "shorthand",
+        "sku": "TNE-15-100",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "M6x50 BZP bolts   20 each",
+        "kind": "shorthand",
+        "sku": "HXB-M650-ZP",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "M8x50 SS bolts   20 each",
+        "kind": "shorthand",
+        "sku": "HXB-M850-A2",
+        "quantity_each": 20
+      }
+    ]
+  },
+  {
+    "file": "order_036.eml",
+    "split": "dev",
+    "customer": "Northgate Fit-Out",
+    "po_number": "45252",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "fifty M12x80 BZP bolts",
+        "kind": "shorthand",
+        "sku": "HXB-M1280-ZP",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "twenty M6 SS nuts",
+        "kind": "shorthand",
+        "sku": "NUT-M6-A2",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "1 box of 28 mil copper pipe 3m",
+        "kind": "box",
+        "sku": "CUT-28-3M",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "fifty HXB-M830-A2",
+        "kind": "sku",
+        "sku": "HXB-M830-A2",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "2 boxes of M6x30 SS bolts",
+        "kind": "box",
+        "sku": "HXB-M630-A2",
+        "quantity_each": 200
+      }
+    ]
+  },
+  {
+    "file": "order_037.eml",
+    "split": "dev",
+    "customer": "Aldwych Facilities",
+    "po_number": "45259",
+    "format": "email-trailing",
+    "lines": [
+      {
+        "raw_text": "- MCB-B10-1P - 75",
+        "kind": "correction",
+        "sku": "MCB-B10-1P",
+        "quantity_each": 80
+      },
+      {
+        "raw_text": "- M16 x 100 hex bolts BZP - 5",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 5
+      }
+    ]
+  },
+  {
+    "file": "order_038.pdf",
+    "split": "dev",
+    "customer": "Aldwych Facilities",
+    "po_number": "45266",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "Hex flul nut M8 znic plated   25 each",
+        "kind": "typo",
+        "sku": "NUT-M8-ZP",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "MCB-B32-1P MCB single pole 32A type B 6kA   10 each",
+        "kind": "sku",
+        "sku": "MCB-B32-1P",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "CUT-22-3M   50 each",
+        "kind": "sku",
+        "sku": "CUT-22-3M",
+        "quantity_each": 50
+      }
+    ]
+  },
+  {
+    "file": "order_039.eml",
+    "split": "dev",
+    "customer": "Aldwych Facilities",
+    "po_number": "45273",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "twenty Flat washer M8 form A stainless steel A2",
+        "kind": "clean",
+        "sku": "WSH-M8-A2",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "twenty MCB-B16-1P MCB single pole 16A type B 6kA",
+        "kind": "sku",
+        "sku": "MCB-B16-1P",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "ten 28 mil copper pipe 3m",
+        "kind": "shorthand",
+        "sku": "CUT-28-3M",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "five 22mm str couplers",
+        "kind": "correction",
+        "sku": "CPL-22-ST",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "fifty TNE-40-50",
+        "kind": "sku",
+        "sku": "TNE-40-50",
+        "quantity_each": 50
+      }
+    ]
+  },
+  {
+    "file": "order_040.pdf",
+    "split": "dev",
+    "customer": "Tamworth Switchgear",
+    "po_number": "45280",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "HXB-M1250-ZP   25 each",
+        "kind": "sku",
+        "sku": "HXB-M1250-ZP",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "MCB-B20-1P MCB single pole 20A type B 6kA   20 each",
+        "kind": "sku",
+        "sku": "MCB-B20-1P",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "HXB-M830-A2 Hex bolt M8 x 30mm stainless steel A2   20 each",
+        "kind": "sku",
+        "sku": "HXB-M830-A2",
+        "quantity_each": 20
+      }
+    ]
+  },
+  {
+    "file": "order_041.eml",
+    "split": "holdout",
+    "customer": "Northgate Fit-Out",
+    "po_number": "45287",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "75 x HXB-M1280-ZP Hex bolt M12 x 80mm zinc plated",
+        "kind": "correction",
+        "sku": "HXB-M1280-ZP",
+        "quantity_each": 80
+      },
+      {
+        "raw_text": "3 boxes of M12 BZP washers",
+        "kind": "box",
+        "sku": "WSH-M12-ZP",
+        "quantity_each": 300
+      },
+      {
+        "raw_text": "25 x Hex full nut M12 stainless steel A2",
+        "kind": "clean",
+        "sku": "NUT-M12-A2",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "12 x TEE-22-EQ",
+        "kind": "sku",
+        "sku": "TEE-22-EQ",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "2 boxes of M6x80 SS bolts",
+        "kind": "box",
+        "sku": "HXB-M680-A2",
+        "quantity_each": 200
+      },
+      {
+        "raw_text": "20 x Hex bolt M12 x 50mm stainless steel A2",
+        "kind": "clean",
+        "sku": "HXB-M1250-A2",
+        "quantity_each": 20
+      }
+    ]
+  },
+  {
+    "file": "order_042.eml",
+    "split": "holdout",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45294",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "25 HXB-M1250-A2 Hex bolt M12 x 50mm stainless steel A2",
+        "kind": "sku",
+        "sku": "HXB-M1250-A2",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "ten MCB single pole 10A type B 6kA",
+        "kind": "clean",
+        "sku": "MCB-B10-1P",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "75 NUT-M6-ZP",
+        "kind": "sku",
+        "sku": "NUT-M6-ZP",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "25 NUT-M12-ZP",
+        "kind": "sku",
+        "sku": "NUT-M12-ZP",
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_043.pdf",
+    "split": "holdout",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45301",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "HXB-M830-A2 Hex bolt M8 x 30mm stainless steel A2   10 each",
+        "kind": "sku",
+        "sku": "HXB-M830-A2",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "B32 breakers SP   25 each",
+        "kind": "shorthand",
+        "sku": "MCB-B32-1P",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "TEE-22-EQ   50 each",
+        "kind": "sku",
+        "sku": "TEE-22-EQ",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "M10x50 BZP bolts   1 box",
+        "kind": "box",
+        "sku": "HXB-M1050-ZP",
+        "quantity_each": 100
+      },
+      {
+        "raw_text": "M10x30 SS bolts   2 boxes",
+        "kind": "box",
+        "sku": "HXB-M1030-A2",
+        "quantity_each": 200
+      },
+      {
+        "raw_text": "Copper tube 28mm x 3m   12 each",
+        "kind": "clean",
+        "sku": "CUT-28-3M",
+        "quantity_each": 12
+      }
+    ]
+  },
+  {
+    "file": "order_044.eml",
+    "split": "holdout",
+    "customer": "Tamworth Switchgear",
+    "po_number": "45308",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "50 x Twin and erath cbale 6242Y 2.5mm2 100m drum",
+        "kind": "typo",
+        "sku": "TNE-25-100",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "10 x copper elbows 90 deg",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "2 boxes of M8x30 SS bolts",
+        "kind": "box",
+        "sku": "HXB-M830-A2",
+        "quantity_each": 200
+      },
+      {
+        "raw_text": "25 x M12 x 80 hex bolts",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_045.pdf",
+    "split": "holdout",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45315",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "M8 BZP washers   25 each",
+        "kind": "shorthand",
+        "sku": "WSH-M8-ZP",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "M6 SS washers   10 each",
+        "kind": "shorthand",
+        "sku": "WSH-M6-A2",
+        "quantity_each": 10
+      }
+    ]
+  },
+  {
+    "file": "order_046.eml",
+    "split": "holdout",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45322",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "50 x ELB-22-90 Copper end feed elbow 22mm 90 degree",
+        "kind": "correction",
+        "sku": "ELB-22-90",
+        "quantity_each": 55
+      },
+      {
+        "raw_text": "50 x CTY-200-WH Nylon cable tie 200mm x 4.8mm white",
+        "kind": "sku",
+        "sku": "CTY-200-WH",
+        "quantity_each": 50
+      }
+    ]
+  },
+  {
+    "file": "order_047.eml",
+    "split": "holdout",
+    "customer": "Tamworth Switchgear",
+    "po_number": "45329",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "5 x M6x80 BZP bolts",
+        "kind": "shorthand",
+        "sku": "HXB-M680-ZP",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "5 x Hex bolt M10 x 50mm stainless steel A2",
+        "kind": "clean",
+        "sku": "HXB-M1050-A2",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "20 x 32 amp MCBs",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "12 x M6x30 BZP bolts",
+        "kind": "shorthand",
+        "sku": "HXB-M630-ZP",
+        "quantity_each": 12
+      }
+    ]
+  },
+  {
+    "file": "order_048.pdf",
+    "split": "holdout",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45336",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "M10x80 BZP bolts   75 each",
+        "kind": "shorthand",
+        "sku": "HXB-M1080-ZP",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "HXB-M830-A2   20 each",
+        "kind": "sku",
+        "sku": "HXB-M830-A2",
+        "quantity_each": 20
+      }
+    ]
+  },
+  {
+    "file": "order_049.eml",
+    "split": "holdout",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45343",
+    "format": "email-trailing",
+    "lines": [
+      {
+        "raw_text": "- TEE-28-EQ - 20",
+        "kind": "sku",
+        "sku": "TEE-28-EQ",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "- TNE-15-100 Twin and earth cable 6242Y 1.5mm2 100m drum - 50",
+        "kind": "sku",
+        "sku": "TNE-15-100",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "- MCB single pole 32A type C 6kA - 10",
+        "kind": "correction",
+        "sku": "MCB-C32-1P",
+        "quantity_each": 40
+      },
+      {
+        "raw_text": "- 22mm 90 elbows - 12",
+        "kind": "shorthand",
+        "sku": "ELB-22-90",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "- M10 BZP nuts - 25",
+        "kind": "shorthand",
+        "sku": "NUT-M10-ZP",
+        "quantity_each": 25
+      }
+    ]
+  },
+  {
+    "file": "order_050.pdf",
+    "split": "holdout",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45350",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "10mm twin and earth 50m   5 each",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "Hex blot M12 x 50mm znic plated   10 each",
+        "kind": "typo",
+        "sku": "HXB-M1250-ZP",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "GU10 fire rated downlight white   2 each",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 2
+      }
+    ]
+  },
+  {
+    "file": "order_051.eml",
+    "split": "holdout",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45357",
+    "format": "email-trailing",
+    "lines": [
+      {
+        "raw_text": "- M10 BZP nuts - 4 boxes",
+        "kind": "box",
+        "sku": "NUT-M10-ZP",
+        "quantity_each": 400
+      },
+      {
+        "raw_text": "- Hex bolt M6 x 30mm stainless steel A2 - 50",
+        "kind": "clean",
+        "sku": "HXB-M630-A2",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "- TNE-25-100 - 75",
+        "kind": "correction",
+        "sku": "TNE-25-100",
+        "quantity_each": 105
+      }
+    ]
+  },
+  {
+    "file": "order_052.eml",
+    "split": "holdout",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45364",
+    "format": "email-leading",
+    "lines": [
+      {
+        "raw_text": "50 x 2.5mm twin and earth",
+        "kind": "ambiguous",
+        "sku": null,
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "20 x MCB snigle pole 6A tpye B 6kA",
+        "kind": "typo",
+        "sku": "MCB-B6-1P",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "3 boxes of M6 SS nuts",
+        "kind": "box",
+        "sku": "NUT-M6-A2",
+        "quantity_each": 300
+      }
+    ]
+  },
+  {
+    "file": "order_053.pdf",
+    "split": "holdout",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45371",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "TNE-15-50   25 each",
+        "kind": "sku",
+        "sku": "TNE-15-50",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "B16 breakers SP   5 each",
+        "kind": "shorthand",
+        "sku": "MCB-B16-1P",
+        "quantity_each": 5
+      },
+      {
+        "raw_text": "M8x50 SS bolts   5 boxes",
+        "kind": "box",
+        "sku": "HXB-M850-A2",
+        "quantity_each": 500
+      },
+      {
+        "raw_text": "MCB single pole 10A type B 6kA   25 each",
+        "kind": "clean",
+        "sku": "MCB-B10-1P",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "MCB single pole 20A type B 6kA   10 each",
+        "kind": "clean",
+        "sku": "MCB-B20-1P",
+        "quantity_each": 10
+      }
+    ]
+  },
+  {
+    "file": "order_054.eml",
+    "split": "holdout",
+    "customer": "Tamworth Switchgear",
+    "po_number": "45378",
+    "format": "email-words",
+    "lines": [
+      {
+        "raw_text": "twenty Hex full nut M12 zinc plated",
+        "kind": "correction",
+        "sku": "NUT-M12-ZP",
+        "quantity_each": 25
+      },
+      {
+        "raw_text": "ten M6x30 SS bolts",
+        "kind": "shorthand",
+        "sku": "HXB-M630-A2",
+        "quantity_each": 10
+      }
+    ]
+  },
+  {
+    "file": "order_055.pdf",
+    "split": "holdout",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45385",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "Hex full nut M8 znic pltaed   75 each",
+        "kind": "typo",
+        "sku": "NUT-M8-ZP",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "M6x80 BZP bolts   4 boxes",
+        "kind": "box",
+        "sku": "HXB-M680-ZP",
+        "quantity_each": 400
+      },
+      {
+        "raw_text": "Hex bolt M10 x 30mm stainless steel A2   12 each",
+        "kind": "clean",
+        "sku": "HXB-M1030-A2",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "CUT-15-3M   75 each",
+        "kind": "sku",
+        "sku": "CUT-15-3M",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "Nylon cable tie 200mm x 4.8mm black   20 each",
+        "kind": "clean",
+        "sku": "CTY-200-BK",
+        "quantity_each": 20
+      }
+    ]
+  },
+  {
+    "file": "order_056.eml",
+    "split": "holdout",
+    "customer": "Northgate Fit-Out",
+    "po_number": "45392",
+    "format": "email-prose",
+    "lines": [
+      {
+        "raw_text": "a dozen CTY-300-BK",
+        "kind": "sku",
+        "sku": "CTY-300-BK",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "fifty ELB-28-90 Copper end feed elbow 28mm 90 degree",
+        "kind": "correction",
+        "sku": "ELB-28-90",
+        "quantity_each": 65
+      }
+    ]
+  },
+  {
+    "file": "order_057.eml",
+    "split": "holdout",
+    "customer": "Brent Electrical Supplies",
+    "po_number": "45399",
+    "format": "email-prose",
+    "lines": [
+      {
+        "raw_text": "fifty CPL-28-ST",
+        "kind": "sku",
+        "sku": "CPL-28-ST",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "fifty HXB-M630-A2",
+        "kind": "sku",
+        "sku": "HXB-M630-A2",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "twenty M8x30 BZP bolts",
+        "kind": "correction",
+        "sku": "HXB-M830-ZP",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "twenty Hex flul nut M10 zinc palted",
+        "kind": "typo",
+        "sku": "NUT-M10-ZP",
+        "quantity_each": 20
+      },
+      {
+        "raw_text": "fifty 300mm black zip ties",
+        "kind": "shorthand",
+        "sku": "CTY-300-BK",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "1 10mm twin and earth 50m",
+        "kind": "unknown",
+        "sku": null,
+        "quantity_each": 1
+      }
+    ]
+  },
+  {
+    "file": "order_058.pdf",
+    "split": "holdout",
+    "customer": "Harrow Mechanical Ltd",
+    "po_number": "45406",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "Hex bolt M12 x 30mm znic pltaed   75 each",
+        "kind": "typo",
+        "sku": "HXB-M1230-ZP",
+        "quantity_each": 75
+      },
+      {
+        "raw_text": "TNE-25-100 Twin and earth cable 6242Y 2.5mm2 100m drum   50 each",
+        "kind": "sku",
+        "sku": "TNE-25-100",
+        "quantity_each": 50
+      }
+    ]
+  },
+  {
+    "file": "order_059.eml",
+    "split": "holdout",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45413",
+    "format": "email-trailing",
+    "lines": [
+      {
+        "raw_text": "- 2.5mm T&E 50m - 12",
+        "kind": "shorthand",
+        "sku": "TNE-25-50",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "- B20 breakers SP - 12",
+        "kind": "shorthand",
+        "sku": "MCB-B20-1P",
+        "quantity_each": 12
+      },
+      {
+        "raw_text": "- Hex full nut M10 stainless steel A2 - 50",
+        "kind": "clean",
+        "sku": "NUT-M10-A2",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "- B32 breakers SP - 4 boxes",
+        "kind": "box",
+        "sku": "MCB-B32-1P",
+        "quantity_each": 48
+      }
+    ]
+  },
+  {
+    "file": "order_060.pdf",
+    "split": "holdout",
+    "customer": "Kestrel Plumbing & Heating",
+    "po_number": "45420",
+    "format": "pdf",
+    "lines": [
+      {
+        "raw_text": "ELB-22-90   10 each",
+        "kind": "sku",
+        "sku": "ELB-22-90",
+        "quantity_each": 10
+      },
+      {
+        "raw_text": "C32 breakers SP   5 boxes",
+        "kind": "box",
+        "sku": "MCB-C32-1P",
+        "quantity_each": 60
+      },
+      {
+        "raw_text": "Falt washer M6 form A stainless setel A2   50 each",
+        "kind": "typo",
+        "sku": "WSH-M6-A2",
+        "quantity_each": 50
+      },
+      {
+        "raw_text": "MCB snigle pole 10A tpye C 6kA   50 each",
+        "kind": "typo",
+        "sku": "MCB-C10-1P",
+        "quantity_each": 50
+      }
+    ]
+  }
+]

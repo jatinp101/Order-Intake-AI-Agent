@@ -1,0 +1,8 @@
+fastapi
+httpx
+pydantic>=2
+pypdf
+pytest
+rapidfuzz
+reportlab
+uvicorn
