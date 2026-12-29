@@ -1,5 +1,11 @@
 """The shapes passed between stages. Any extractor must return an ExtractedOrder."""
-from pydantic import BaseModel, Field
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator
+
+
+class ExtractionError(Exception):
+    """An extractor could not read this document. The order goes to review."""
 
 
 class ExtractedLine(BaseModel):
@@ -7,7 +13,15 @@ class ExtractedLine(BaseModel):
     sku: str | None = Field(None, description="Product code, if one is written")
     description: str
     quantity: int = Field(gt=0)
-    unit: str = Field("each", description="'each' or 'box'")
+    unit: Literal["each", "box"] = "each"
+    problem: str | None = Field(None, description="Why a person must look at this line, if they must")
+
+    @field_validator("unit", mode="before")
+    @classmethod
+    def tidy_unit(cls, value):
+        """Accept "Boxes" for "box". Anything unknown is an error, never silently "each"."""
+        value = value.strip().lower() if isinstance(value, str) else value
+        return {"boxes": "box", "ea": "each"}.get(value, value)
 
 
 class ExtractedOrder(BaseModel):

@@ -1,14 +1,19 @@
 import json
+from types import SimpleNamespace
 
+import httpx
+import openai
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from evals.run import align, outcome
+from intake import llm
 from intake.catalogue import DATA, Catalogue
 from intake.documents import read_text
 from intake.erp import create_app
 from intake.match import match_line
-from intake.models import ExtractedLine
+from intake.models import ExtractedLine, ExtractedOrder
 from intake.pipeline import process, to_erp_payload
 
 CAT = Catalogue()
@@ -82,3 +87,122 @@ def test_scorer_spots_each_kind_of_result():
     assert outcome({**truth, "sku": None}, good) == "wrong: should be reviewed"
     assert outcome(truth, None) == "missed"
     assert align([truth], [good, good])[1] == [good]
+
+
+def test_box_spellings_multiply_and_unknown_units_are_errors():
+    for unit in ("box", "Boxes", " BOX "):
+        assert match_line(line("elbows", sku="ELB-15-90", unit=unit), CAT).quantity_each == 50
+    with pytest.raises(ValidationError):
+        line("elbows", unit="pallet")
+
+
+def test_sku_that_contradicts_description_goes_to_review():
+    assert match_line(line("Copper tube 15mm x 3m", sku="ELB-15-90"), CAT).needs_review
+    assert match_line(line("Hex full nut M10 zinc plated", sku="NUT-M12-ZP"), CAT).needs_review
+
+
+def test_extractor_can_flag_a_line():
+    m = match_line(line("Hex full nut M8 zinc plated", problem="no quantity written"), CAT)
+    assert (m.needs_review, m.reason) == (True, "no quantity written")
+
+
+@pytest.fixture
+def ask(monkeypatch, tmp_path):
+    """Run the pipeline on an email with canned model answers (an exception is raised)."""
+    def run(body, *answers):
+        queue, calls = list(answers), []
+
+        def parse(**kwargs):
+            calls.append(kwargs)
+            answer = queue.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+        monkeypatch.setattr(llm, "_client", lambda: SimpleNamespace(responses=SimpleNamespace(parse=parse)))
+        path = tmp_path / "order.eml"
+        path.write_text(f"From: Acme <a@example.com>\nSubject: PO 12345\n\n{body}\n")
+        return process(path, "llm", CAT), calls
+    return run
+
+
+def answer(*lines, status="completed"):
+    order = ExtractedOrder(customer="Acme", po_number="12345", lines=lines) if lines else None
+    return SimpleNamespace(status=status, output_parsed=order)
+
+
+ELBOWS = ExtractedLine(raw_text="2 boxes of ELB-15-90", sku="ELB-15-90", description="", quantity=2, unit="box")
+
+
+def test_llm_order_goes_through(ask):
+    result, calls = ask("2 boxes of ELB-15-90", answer(ELBOWS))
+    assert to_erp_payload(result)["lines"] == [{"sku": "ELB-15-90", "quantity": 50}]
+    assert len(calls) == 1 and "2 boxes" in calls[0]["input"] and "2 boxes" not in calls[0]["instructions"]
+
+
+def test_llm_retries_once_then_goes_to_review(ask):
+    result, calls = ask("2 boxes of ELB-15-90", answer(status="incomplete"), answer(ELBOWS))
+    assert (result.status, len(calls)) == ("auto", 2)
+    result, calls = ask("2 boxes of ELB-15-90", answer(), answer())
+    assert (result.status, len(calls)) == ("review", 2)
+
+
+def test_api_outage_goes_to_review(ask):
+    down = openai.APIConnectionError(request=httpx.Request("POST", "https://example.com"))
+    result, _ = ask("2 boxes of ELB-15-90", down)
+    assert result.reasons == ["extraction failed: APIConnectionError"]
+
+
+def test_invented_line_or_sku_goes_to_review(ask):
+    """Covers a model fooled by an instruction hidden in the document, too."""
+    result, _ = ask("some elbows please", answer(ELBOWS))
+    assert result.reasons == ["'2 boxes of ELB-15-90': line is not in the document"]
+    guessed = ELBOWS.model_copy(update={"raw_text": "2 boxes of elbows"})
+    result, _ = ask("2 boxes of elbows", answer(guessed))
+    assert result.reasons == ["'2 boxes of elbows': SKU is not in the document"]
+
+
+@pytest.mark.parametrize("text, sku", [
+    ("M12x50 SS bolts", "HXB-M1250-A2"), ("M10 BZP washers", "WSH-M10-ZP"),
+    ("1.5mm T&E 100m", "TNE-15-100"), ("4mm twin & earth 50 metre drum", "TNE-40-50"), ("C32 breakers SP", "MCB-C32-1P"),
+    ("2.5mm T+E 50m", "TNE-25-50"), ("15 mil copper pipe 3m", "CUT-15-3M"), ("22mm str couplers", "CPL-22-ST"),
+    ("300mm white zip ties", "CTY-300-WH"), ("Hex blot M6 x 30mm stainless setel A2", "HXB-M630-A2"),
+    # Too vague: several products fit
+    ("M8 x 30 hex bolts", None), ("6 amp MCBs", None), ("4mm twin and earth", None), ("elbows", None),
+    # Near misses that must never be rounded to a stocked product
+    ("M16 x 50 SS bolts", None), ("M12 x 55 SS bolts", None), ("15mm copper reducing tee", None),
+    ("15mm compression elbow", None), ("M8 x 8 SS bolts", None), ("D32 breakers SP", None),
+    ("M10 SS A4 nuts", None), ("200mm red cable ties", None), ("10mm twin and earth 50m", None),
+])
+def test_wording(text, sku):
+    m = match_line(line(text), CAT)
+    assert (None if m.needs_review else m.sku) == sku
+
+
+def test_every_catalogue_description_matches_itself():
+    for sku, p in CAT.products.items():
+        m = match_line(line(p.description), CAT)
+        assert (m.sku, m.needs_review) == (sku, False)
+
+
+@pytest.mark.parametrize("raw, description", [
+    ("5 M12 full nuts", "Hex full nut M12 zinc plated"),    # finish added
+    ("5 M16 SS nuts", "Hex full nut M12 stainless steel"),  # size changed
+    ("5 15mm x 28mm elbows", "Copper elbow 15mm"),          # size dropped
+])
+def test_details_changed_by_the_extractor_go_to_review(raw, description):
+    assert match_line(ExtractedLine(raw_text=raw, description=description, quantity=5), CAT).needs_review
+
+
+@pytest.mark.parametrize("raw", ["3x 1.5mm T&E 100m", "1.5mm T&E 100m x3", "3 x 1.5mm T&E 100m"])
+def test_quantity_is_not_mistaken_for_a_size(raw):
+    m = match_line(ExtractedLine(raw_text=raw, description="1.5mm twin and earth 100m", quantity=3), CAT)
+    assert (m.sku, m.needs_review) == ("TNE-15-100", False)
+
+
+def test_cable_standard_is_not_mistaken_for_an_unknown_sku():
+    m = match_line(line("Twin and earth cable 6242Y 2.5mm2 50m drum", sku="6242Y"), CAT)
+    assert (m.sku, m.needs_review) == ("TNE-25-50", False)
+
+
+def test_unknown_sku_goes_to_review():
+    assert match_line(line("Hex full nut M8 zinc plated", sku="NUT-M8-XX"), CAT).needs_review

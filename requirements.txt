@@ -1,8 +1,10 @@
 fastapi
 httpx
+openai
 pydantic>=2
 pypdf
 pytest
+python-dotenv
 rapidfuzz
 reportlab
 uvicorn

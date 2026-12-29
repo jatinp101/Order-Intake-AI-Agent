@@ -7,6 +7,7 @@
 import argparse
 import json
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from rapidfuzz import fuzz
@@ -52,9 +53,11 @@ def evaluate(extractor, split):
     catalogue = Catalogue()
     cases = [c for c in json.loads((DATA / "truth.json").read_text()) if c["split"] == split]
     outcomes, by_kind, failures = Counter(), defaultdict(Counter), []
-    invented = auto = auto_wrong = 0
-    for case in cases:
-        result = process(DATA / "orders" / case["file"], extractor, catalogue)
+    invented = auto = auto_wrong = failed = 0
+    with ThreadPoolExecutor(8) as pool:  # LLM calls are slow one at a time
+        results = list(pool.map(lambda c: process(DATA / "orders" / c["file"], extractor, catalogue), cases))
+    for case, result in zip(cases, results):
+        failed += any(r.startswith("extraction failed") for r in result.reasons)
         found, extra = align(case["lines"], result.lines)
         invented += len(extra)
         perfect = not extra and result.customer == case["customer"] and result.po_number == case["po_number"]
@@ -75,7 +78,7 @@ def evaluate(extractor, split):
             auto_wrong += not perfect
     return dict(extractor=extractor, split=split, orders=len(cases), lines=sum(outcomes.values()),
                 lines_right=sum(outcomes[o] for o in GOOD), auto_orders=auto, auto_orders_wrong=auto_wrong,
-                invented_lines=invented, outcomes=dict(outcomes.most_common()),
+                invented_lines=invented, failed_extractions=failed, outcomes=dict(outcomes.most_common()),
                 by_kind={k: [v[True], v[True] + v[False]] for k, v in sorted(by_kind.items())}, failures=failures)
 
 
@@ -92,6 +95,7 @@ def main():
     print(f"  Orders sent with no human {r['auto_orders']}/{r['orders']}")
     print(f"  ...of which wrong         {r['auto_orders_wrong']}   <- the number that matters most")
     print(f"  Invented lines            {r['invented_lines']}")
+    print(f"  Failed extractions        {r['failed_extractions']}")
     print("\nOutcomes:", ", ".join(f"{k} {v}" for k, v in r["outcomes"].items()))
     print("\nCorrect by line type:")
     for k, (ok, n) in r["by_kind"].items():
