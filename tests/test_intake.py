@@ -14,7 +14,8 @@ from intake.documents import read_text
 from intake.erp import create_app
 from intake.match import match_line
 from intake.models import ExtractedLine, ExtractedOrder
-from intake.pipeline import process, to_erp_payload
+from intake.erp_clients import MockERP
+from intake.pipeline import process
 
 CAT = Catalogue()
 ORDER = {"customer": "Acme", "po_number": "1", "lines": [{"sku": "ELB-15-90", "quantity": 5}]}
@@ -62,10 +63,10 @@ def test_auto_orders_reach_erp_and_review_orders_cannot(erp):
         r = process(DATA / "orders" / case["file"], "baseline", CAT)
         seen.add(r.status)
         if r.status == "auto":
-            assert erp.post("/sales-orders", json=to_erp_payload(r)).status_code == 201
+            assert not MockERP(erp).create_order(r, "test").already_there
         else:
             with pytest.raises(ValueError):
-                to_erp_payload(r)
+                MockERP(erp).create_order(r, "test")
     assert seen == {"auto", "review"}
 
 
@@ -135,7 +136,7 @@ ELBOWS = ExtractedLine(raw_text="2 boxes of ELB-15-90", sku="ELB-15-90", descrip
 
 def test_llm_order_goes_through(ask):
     result, calls = ask("2 boxes of ELB-15-90", answer(ELBOWS))
-    assert to_erp_payload(result)["lines"] == [{"sku": "ELB-15-90", "quantity": 50}]
+    assert [(m.sku, m.quantity_each) for m in result.lines] == [("ELB-15-90", 50)] and result.status == "auto"
     assert len(calls) == 1 and "2 boxes" in calls[0]["input"] and "2 boxes" not in calls[0]["instructions"]
 
 
@@ -202,6 +203,14 @@ def test_quantity_is_not_mistaken_for_a_size(raw):
 def test_cable_standard_is_not_mistaken_for_an_unknown_sku():
     m = match_line(line("Twin and earth cable 6242Y 2.5mm2 50m drum", sku="6242Y"), CAT)
     assert (m.sku, m.needs_review) == ("TNE-25-50", False)
+
+
+def test_rating_labelled_as_a_sku_still_counts():
+    def breaker(description):
+        return match_line(ExtractedLine(raw_text=f"B32 {description} 50 each", sku="B32", description=description,
+                                        quantity=50), CAT)
+    assert (breaker("breakers SP").sku, breaker("breakers SP").needs_review) == ("MCB-B32-1P", False)
+    assert breaker("elbows").needs_review
 
 
 def test_unknown_sku_goes_to_review():

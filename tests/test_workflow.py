@@ -1,11 +1,11 @@
 """From a folder of documents to the ERP, by way of a reviewer."""
-import httpx
 import pytest
 from fastapi.testclient import TestClient
 
 from intake import pipeline
 from intake.catalogue import Catalogue
 from intake.erp import create_app
+from intake.erp_clients import ERPUnavailable, MockERP
 from intake.models import ExtractionError
 from intake.review import Reviewer, ReviewError
 from intake.run import run
@@ -15,8 +15,10 @@ CAT = Catalogue()
 
 
 class DownERP:
-    def post(self, *args, **kwargs):
-        raise httpx.ConnectError("down")
+    name = "mock ERP"
+
+    def create_order(self, *args):
+        raise ERPUnavailable("down")
 
 
 @pytest.fixture
@@ -24,7 +26,8 @@ def world(tmp_path):
     class World:
         inbox = tmp_path / "inbox"
         store = Store(str(tmp_path / "intake.db"))
-        erp = TestClient(create_app(str(tmp_path / "erp.db")))
+        http = TestClient(create_app(str(tmp_path / "erp.db")))
+        erp = MockERP(http)
         reviewer = Reviewer(store, CAT, "sam")
 
         def mail(self, name, lines, po="45001"):
@@ -41,7 +44,7 @@ def test_clear_order_is_sent_once(world):
     world.mail("a.eml", "ELB-15-90 - 5")
     assert world.run() == {"sent": 1, "skipped": 0}
     assert world.run() == {"skipped": 1}
-    assert world.erp.get("/sales-orders/1").json()["lines"] == [{"sku": "ELB-15-90", "quantity": 5}]
+    assert world.http.get("/sales-orders/1").json()["lines"] == [{"sku": "ELB-15-90", "quantity": 5}]
 
 
 def test_erp_outage_is_retried_without_reading_again(world, monkeypatch):
@@ -87,7 +90,7 @@ def test_reviewer_settles_and_approves(world):
     world.reviewer.drop_line(1, 3)
     world.reviewer.add_line(1, "TEE-15-EQ", 4)
     assert world.reviewer.approve(1, world.erp).status == "sent"
-    assert world.erp.get("/sales-orders/1").json()["lines"] == [
+    assert world.http.get("/sales-orders/1").json()["lines"] == [
         {"sku": "ELB-15-90", "quantity": 5}, {"sku": "NUT-M8-ZP", "quantity": 20}, {"sku": "TEE-15-EQ", "quantity": 4}]
     assert {actor for _, actor, _ in world.store.history(1)} == {"system", "sam"}
     with pytest.raises(ReviewError, match="it is sent"):
@@ -108,7 +111,7 @@ def test_rejected_order_stays_out(world):
     world.run()
     world.reviewer.reject(1, "not ours")
     assert world.run() == {"skipped": 1}
-    assert world.erp.get("/sales-orders/1").status_code == 404
+    assert world.http.get("/sales-orders/1").status_code == 404
 
 
 def test_approval_during_erp_outage_is_sent_later(world):

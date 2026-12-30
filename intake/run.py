@@ -4,7 +4,7 @@
     python -m intake.review list                  # then deal with what was held
 
 Safe to run again: finished documents are skipped, and anything interrupted is retried.
-The ERP must be running. ERP_URL and INTAKE_DB override the defaults.
+The ERP must be running. See erp_clients.py for choosing one; INTAKE_DB moves the database.
 """
 import argparse
 import hashlib
@@ -13,10 +13,9 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import httpx
-
 from .catalogue import Catalogue
-from .pipeline import EXTRACTORS, process, to_erp_payload
+from .erp_clients import ERPRefused, ERPUnavailable, open_erp
+from .pipeline import EXTRACTORS, process
 from .store import Document, Store
 
 
@@ -24,26 +23,20 @@ def open_store() -> Store:
     return Store(os.environ.get("INTAKE_DB", "intake.db"))
 
 
-def open_erp() -> httpx.Client:
-    return httpx.Client(base_url=os.environ.get("ERP_URL", "http://127.0.0.1:8000"), timeout=15)
-
-
 def submit(doc: Document, store: Store, erp) -> None:
-    """Send one ready document. The ERP makes repeats safe, so an unclear outcome can be retried."""
+    """Send one ready document. The clients make repeats safe, so an unclear outcome can be retried."""
     try:
-        response = erp.post("/sales-orders", json=to_erp_payload(doc.result))
-    except httpx.TransportError as e:
-        return store.save(doc, "system", f"ERP not reachable, will retry: {type(e).__name__}")
-    if response.status_code >= 500:
-        return store.save(doc, "system", f"ERP error {response.status_code}, will retry")
-    if response.status_code in (409, 422):
-        reason = f"ERP refused the order: {response.json()['detail']}"
+        receipt = erp.create_order(doc.result, doc.file)
+    except ERPUnavailable as e:
+        return store.save(doc, "system", f"{erp.name} not available, will retry: {e}")
+    except ERPRefused as e:
+        reason = f"{erp.name} refused the order: {e}"
         doc.status, doc.result.status, doc.result.reasons = "review", "review", [reason]
         return store.save(doc, "system", reason)
-    response.raise_for_status()  # anything else is a setup mistake, such as a wrong ERP_URL
-    body = response.json()
-    doc.status, doc.erp_id = "sent", body["id"]
-    store.save(doc, "system", f"sent as ERP order {body['id']}" + (" (already there)" if body["duplicate"] else ""))
+    doc.status, doc.erp_id = "sent", receipt.order_id
+    store.save(doc, "system", f"sent to {erp.name} as order {receipt.order_id}"
+               + (" (already there)" if receipt.already_there else "")
+               + (f"; {receipt.warning}" if receipt.warning else ""))
 
 
 def unfinished(doc: Document | None) -> bool:
@@ -75,9 +68,9 @@ def main():
     ap.add_argument("path", type=Path)
     ap.add_argument("--extractor", default="llm", choices=list(EXTRACTORS))
     a = ap.parse_args()
-    store = open_store()
-    with open_erp() as erp:
-        counts = run(a.path, a.extractor, store, erp, Catalogue())
+    store, erp = open_store(), open_erp()
+    print(f"Using the {erp.name}" if erp.name.startswith("mock") else f"Using {erp.name}")
+    counts = run(a.path, a.extractor, store, erp, Catalogue())
     print(f"Sent to the ERP     {counts['sent']}")
     print(f"Newly held          {counts['review']}")
     print(f"Waiting for review  {len(store.with_status('review'))}   (python -m intake.review list)")

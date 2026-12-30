@@ -8,7 +8,7 @@ from typing import Callable
 
 from . import baseline, llm
 from .catalogue import Catalogue
-from .documents import read_text
+from .documents import read_text, received_on
 from .match import match_line
 from .models import ExtractedLine, ExtractedOrder, ExtractionError, IntakeResult
 
@@ -33,7 +33,7 @@ def process(path: Path, extractor: str, catalogue: Catalogue) -> IntakeResult:
         return IntakeResult(customer=None, po_number=None, lines=[], status="review", reasons=[reason])
 
     try:
-        text = read_text(path)
+        text, received = read_text(path), received_on(path)
     except OSError:
         raise
     except Exception as e:  # damaged files break parsers in many ways; one must not stop a batch
@@ -58,17 +58,8 @@ def process(path: Path, extractor: str, catalogue: Catalogue) -> IntakeResult:
     return IntakeResult(
         customer=order.customer, po_number=order.po_number, lines=lines,
         status="review" if reasons else "auto", reasons=reasons,
+        needed_by=order.needed_by, received=received,
     )
-
-
-def to_erp_payload(result: IntakeResult) -> dict:
-    if result.status not in ("auto", "approved"):
-        raise ValueError("Orders in review must not be sent to the ERP")
-    return {
-        "customer": result.customer,
-        "po_number": result.po_number,
-        "lines": [{"sku": m.sku, "quantity": m.quantity_each} for m in result.lines],
-    }
 
 
 if __name__ == "__main__":

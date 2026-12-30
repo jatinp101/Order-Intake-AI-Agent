@@ -1,4 +1,5 @@
 """The shapes passed between stages. Any extractor must return an ExtractedOrder."""
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
@@ -27,6 +28,7 @@ class ExtractedLine(BaseModel):
 class ExtractedOrder(BaseModel):
     customer: str | None = None
     po_number: str | None = None
+    needed_by: str | None = Field(None, description="When the customer wants it, in their own words")
     lines: list[ExtractedLine] = []
 
 
@@ -46,3 +48,5 @@ class IntakeResult(BaseModel):
     lines: list[MatchedLine]
     status: str  # "auto", "review", or "approved" by a person
     reasons: list[str] = []
+    needed_by: str | None = None   # the customer's words
+    received: date | None = None   # the email's date, if it has one

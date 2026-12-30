@@ -1,15 +1,15 @@
 # Order-intake agent
 
 Takes messy purchase orders (emails and PDFs), extracts the lines, matches them to a
-product catalogue and creates sales orders in a mock ERP. Orders with any doubtful
-line are held for a person.
+product catalogue and creates sales orders in ERPNext or a mock ERP. Orders with any
+doubtful line are held for a person.
 
-**Status:** the regex baseline and the LLM extractor both run. Clear
-orders go to the mock ERP, and a person deals with the rest from the command line.
+**Status:** works end to end on the test data, including against a real ERPNext. Not ready for
+real customer orders: see [Not done yet](#not-done-yet).
 
 ```
-email / PDF -> read text -> extract lines -> match to catalogue -> confident? -> ERP
-                            (baseline | llm)                          \-> review
+email / PDF -> read text -> extract lines -> match to catalogue -> only one fits? -> ERP (mock | ERPNext)
+                            (baseline | llm)                          \-> review -> approve or reject
 ```
 
 ## Run it
@@ -37,18 +37,43 @@ python -m intake.review approve 2                      # or: reject 2 "reason"
 The LLM extractor needs `OPENAI_API_KEY` in `.env`. It uses `gpt-6-luna` unless `OPENAI_MODEL`
 is set. Document text is sent to OpenAI.
 
+### Use ERPNext instead of the mock
+
+[ERPNext](https://github.com/frappe/erpnext) is a free, open-source ERP. With Docker running:
+
+```
+docker compose -p erpnext -f erpnext/compose.yml up -d   # first time: a large download
+python scripts/setup_erpnext.py                          # test company, products, customers, agent keys
+python -m intake.run data/orders
+```
+
+Then sign in at http://localhost:8080 (`Administrator` / `admin`) and open Sales Orders. The setup
+script puts `ERP=erpnext` in `.env`; change it to `ERP=mock` to go back. To stop ERPNext and keep
+its data: `docker compose -p erpnext -f erpnext/compose.yml stop`.
+
+This install is for testing only. It can be reached from this PC only, because its passwords are public.
+
+- Orders are created as **drafts** with ERPNext's own prices. A person submits them.
+- The customer must match exactly one ERPNext customer. "Ltd", case and punctuation don't matter.
+- ERPNext allows a repeated PO number, so the agent looks for the PO before creating an order.
+- If no clear delivery date is given, the draft gets one 14 days ahead and a note asking to check it.
+
 ## Results
 
 | Extractor | Split | Lines handled correctly | Orders sent with no human | ...of which wrong |
 |---|---|---|---|---|
 | Regex baseline | dev | 98/149 (66%) | 23/40 | 7 |
 | Regex baseline | holdout | 59/74 (80%) | 13/20 | 5 |
-| LLM (`gpt-6-luna`) | dev | 147-149/149 (99-100%) | 23-24/40 | 0 |
+| LLM (`gpt-6-luna`) | dev | 149/149 (100%) | 24/40 | 0 |
 | LLM (`gpt-6-luna`) | holdout | 69-73/74 (93-99%) | 13-14/20 | 0 |
 
-LLM scores are the range over six runs on dev and three on holdout. The most that can go through
+LLM scores are the range over three runs on dev and three on holdout. The most that can go through
 is 24 dev orders and 15 holdout orders: the rest contain a line that nobody could resolve without
 asking the customer. Every holdout line the LLM version got wrong was held for review, not sent.
+The holdout runs are from before delivery dates and the last matcher fix were added.
+
+On a real ERPNext, two runs over the dev orders created 23 drafts in all. Every product, quantity
+and price was right, and the second run created no duplicates.
 
 **Expect lower scores on real orders.** The shorthand table in `intake/wording.py` was written
 with the test data's templates in view, so neither split tests unseen shorthand.
@@ -60,7 +85,8 @@ is wrong or missing.
 ### Known failure: corrections further down the email
 
 `order_046.eml` lists 50 elbows, then ends by changing that to 55. The baseline reads
-line by line, misses the change and sends 50 to the ERP with full confidence.
+line by line, misses the change and sends 50 to the ERP with full confidence. The LLM extractor
+reads the correction. Don't use the baseline for real orders.
 
 ## Test data
 
@@ -81,7 +107,15 @@ typos, box quantities, late corrections, ambiguous items and items not in the ca
   skips finished documents and retries anything an ERP or OpenAI outage interrupted.
 - **A reviewer can't wave through a guess.** Each held line needs an explicit SKU and quantity.
 - **Creating an order is safe to retry.** The same PO sent twice returns the same order;
-  the same PO with different lines is refused with a 409.
+  the same PO with different lines is refused and goes to review.
 - **Extracted lines are checked against the document.** A line or SKU that isn't written there,
   or a SKU that contradicts its description, goes to review.
 - **The ERP checks every SKU itself**, so an invented product code can't get through.
+
+## Not done yet
+
+- **Email attachments are ignored.** If the email body lists items too, the attached ones are
+  missed without warning. Fix this before using real orders.
+- HTML-only emails and scanned PDFs can't be read. They go to review.
+- Orders come from a folder, not an inbox, and review is command line only.
+- Dependency versions aren't pinned, and tests don't run automatically on a push.

@@ -14,7 +14,8 @@ import getpass
 
 from .catalogue import Catalogue, Product
 from .models import ExtractedLine, MatchedLine
-from .run import open_erp, open_store, submit
+from .erp_clients import open_erp
+from .run import open_store, submit
 from .store import Document, Store
 
 
@@ -97,7 +98,7 @@ class Reviewer:
 
 def show(doc: Document, store: Store, catalogue: Catalogue) -> None:
     r = doc.result
-    print(f"Order {doc.id} [{doc.status}]  {doc.file}\nCustomer: {r.customer}   PO: {r.po_number}")
+    print(f"Order {doc.id} [{doc.status}]  {doc.file}\nCustomer: {r.customer}   PO: {r.po_number}   Needed: {r.needed_by or 'not stated'}")
     for reason in r.reasons:
         print(f"  ! {reason}")
     for i, m in enumerate(r.lines, 1):
@@ -158,8 +159,7 @@ def main():
         elif a.command == "reject":
             reviewer.reject(a.order, a.reason)
         elif a.command == "approve":
-            with open_erp() as erp:
-                reviewer.approve(a.order, erp)
+            reviewer.approve(a.order, open_erp())
         doc = store.get(a.order)
         if doc is None:
             raise ReviewError(f"There is no order {a.order}")

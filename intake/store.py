@@ -12,7 +12,7 @@ from .models import IntakeResult
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
-    id INTEGER PRIMARY KEY, sha256 TEXT UNIQUE, file TEXT, status TEXT, result TEXT, erp_id INTEGER);
+    id INTEGER PRIMARY KEY, sha256 TEXT UNIQUE, file TEXT, status TEXT, result TEXT, erp_id TEXT);
 CREATE TABLE IF NOT EXISTS events (
     id INTEGER PRIMARY KEY, document_id INTEGER REFERENCES documents (id),
     at TEXT DEFAULT CURRENT_TIMESTAMP, actor TEXT, event TEXT);
@@ -25,7 +25,7 @@ class Document:
     file: str
     status: str
     result: IntakeResult
-    erp_id: int | None
+    erp_id: str | None
 
 
 class Store:
