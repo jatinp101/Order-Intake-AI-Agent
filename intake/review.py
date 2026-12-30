@@ -7,6 +7,7 @@
     python -m intake.review drop 3 2
     python -m intake.review header 3 --customer "Acme Ltd" --po 45001
     python -m intake.review approve 3                # send it to the ERP
+    python -m intake.review approve 3 --checked      # ...after checking what the agent couldn't read
     python -m intake.review reject 3 "duplicate"
 """
 import argparse
@@ -77,16 +78,18 @@ class Reviewer:
         doc.result.po_number = po_number or doc.result.po_number
         self.store.save(doc, self.actor, f"header: {doc.result.customer}, PO {doc.result.po_number}")
 
-    def approve(self, doc_id: int, erp) -> Document:
+    def approve(self, doc_id: int, erp, checked: bool = False) -> Document:
         doc = self._held(doc_id)
         r = doc.result
         todo = [f"line {i} is not settled ({m.reason})" for i, m in enumerate(r.lines, 1) if m.needs_review]
         todo += [f"no {name}" for name, value in
                  (("lines", r.lines), ("customer", r.customer), ("PO number", r.po_number)) if not value]
+        if r.warnings and not checked:
+            todo.append(f"check the original document, then approve with --checked ({'; '.join(r.warnings)})")
         if todo:
             raise ReviewError("Can't approve yet: " + "; ".join(todo))
         doc.status, r.status, r.reasons = "ready", "approved", []
-        self.store.save(doc, self.actor, "approved")
+        self.store.save(doc, self.actor, "approved" + (f", having checked: {'; '.join(r.warnings)}" if r.warnings else ""))
         submit(doc, self.store, erp)
         return doc
 
@@ -126,7 +129,7 @@ def main():
         return p
     command("list")
     command("show", "order")
-    command("approve", "order")
+    command("approve", "order").add_argument("--checked", action="store_true")
     command("drop", "order", "line")
     command("reject", "order").add_argument("reason")
     for p in (command("set", "order", "line"), command("add", "order")):
@@ -144,7 +147,8 @@ def main():
             held = store.with_status("review")
             for d in held:
                 n = sum(m.needs_review for m in d.result.lines)
-                why = f"{n} of {len(d.result.lines)} lines held" if n else "; ".join(d.result.reasons)
+                held_lines = [f"{n} of {len(d.result.lines)} lines held"] if n else []
+                why = "; ".join(held_lines + d.result.warnings) or "; ".join(d.result.reasons)
                 print(f"{d.id:>4}  {d.file:<16} {d.result.customer or '?':<28} PO {d.result.po_number or '?':<8} {why}")
             print(f"{len(held)} waiting for review")
             return
@@ -159,7 +163,7 @@ def main():
         elif a.command == "reject":
             reviewer.reject(a.order, a.reason)
         elif a.command == "approve":
-            reviewer.approve(a.order, open_erp())
+            reviewer.approve(a.order, open_erp(), a.checked)
         doc = store.get(a.order)
         if doc is None:
             raise ReviewError(f"There is no order {a.order}")

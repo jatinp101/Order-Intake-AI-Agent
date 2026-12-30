@@ -32,6 +32,7 @@ python -m intake.review list                           # orders waiting for a pe
 python -m intake.review show 2                         # why it was held, and the closest products
 python -m intake.review set 2 2 NUT-M12-ZP 12          # order 2, line 2: SKU and single items
 python -m intake.review approve 2                      # or: reject 2 "reason"
+python -m intake.review approve 2 --checked            # if part of the document couldn't be read
 ```
 
 The LLM extractor needs `OPENAI_API_KEY` in `.env`. It uses `gpt-6-luna` unless `OPENAI_MODEL`
@@ -64,13 +65,13 @@ This install is for testing only. It can be reached from this PC only, because i
 |---|---|---|---|---|
 | Regex baseline | dev | 98/149 (66%) | 23/40 | 7 |
 | Regex baseline | holdout | 59/74 (80%) | 13/20 | 5 |
-| LLM (`gpt-6-luna`) | dev | 149/149 (100%) | 24/40 | 0 |
+| LLM (`gpt-6-luna`) | dev | 147-149/149 (99-100%) | 23-24/40 | 0 |
 | LLM (`gpt-6-luna`) | holdout | 69-73/74 (93-99%) | 13-14/20 | 0 |
 
 LLM scores are the range over three runs on dev and three on holdout. The most that can go through
 is 24 dev orders and 15 holdout orders: the rest contain a line that nobody could resolve without
 asking the customer. Every holdout line the LLM version got wrong was held for review, not sent.
-The holdout runs are from before delivery dates and the last matcher fix were added.
+The holdout runs are from before delivery dates, attachments and the last matcher fix were added.
 
 On a real ERPNext, two runs over the dev orders created 23 drafts in all. Every product, quantity
 and price was right, and the second run created no duplicates.
@@ -108,14 +109,19 @@ typos, box quantities, late corrections, ambiguous items and items not in the ca
 - **A reviewer can't wave through a guess.** Each held line needs an explicit SKU and quantity.
 - **Creating an order is safe to retry.** The same PO sent twice returns the same order;
   the same PO with different lines is refused and goes to review.
+- **Nothing goes through half-read.** PDF, text and attached-email attachments are read with the
+  email. Any other type, a locked or damaged file, or a scanned page holds the order, and a
+  person must confirm they checked it. Only small inline pictures (logos), contact cards and
+  signature files are ignored.
+- **A product listed twice is held**, since an email and its attachment may repeat each other.
 - **Extracted lines are checked against the document.** A line or SKU that isn't written there,
   or a SKU that contradicts its description, goes to review.
 - **The ERP checks every SKU itself**, so an invented product code can't get through.
 
 ## Not done yet
 
-- **Email attachments are ignored.** If the email body lists items too, the attached ones are
-  missed without warning. Fix this before using real orders.
-- HTML-only emails and scanned PDFs can't be read. They go to review.
+- **It hasn't been tried on real orders.** Do that with a person checking every draft first.
+- Scans, photos, Excel and Word files can't be read. They go to review.
+- An email with several purchase orders goes to review; it isn't split up.
 - Orders come from a folder, not an inbox, and review is command line only.
 - Dependency versions aren't pinned, and tests don't run automatically on a push.

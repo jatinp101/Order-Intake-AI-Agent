@@ -8,7 +8,7 @@ from typing import Callable
 
 from . import baseline, llm
 from .catalogue import Catalogue
-from .documents import read_text, received_on
+from .documents import read, received_on
 from .match import match_line
 from .models import ExtractedLine, ExtractedOrder, ExtractionError, IntakeResult
 
@@ -30,10 +30,12 @@ def not_in_document(line: ExtractedLine, text: str) -> str | None:
 
 def process(path: Path, extractor: str, catalogue: Catalogue) -> IntakeResult:
     def failed(reason: str) -> IntakeResult:
-        return IntakeResult(customer=None, po_number=None, lines=[], status="review", reasons=[reason])
+        return IntakeResult(customer=None, po_number=None, lines=[], status="review", reasons=[reason], warnings=unread)
 
+    unread = []
     try:
-        text, received = read_text(path), received_on(path)
+        document, received = read(path), received_on(path)
+        text, unread = str(document), document.unread
     except OSError:
         raise
     except Exception as e:  # damaged files break parsers in many ways; one must not stop a batch
@@ -46,8 +48,13 @@ def process(path: Path, extractor: str, catalogue: Catalogue) -> IntakeResult:
     for m in lines:
         if problem := not_in_document(m.source, text):
             m.needs_review, m.reason = True, problem
+    first = {}  # an email and its attachment may list the same thing, so a repeat may be a mistake
+    for i, m in enumerate(lines, 1):
+        if not m.needs_review and first.setdefault(m.sku, i) != i:
+            m.needs_review, m.reason = True, f"same product as line {first[m.sku]}"
 
-    reasons = [f"{m.source.raw_text!r}: {m.reason}" for m in lines if m.needs_review]
+    warnings = unread + ([order.problem] if order.problem else [])
+    reasons = warnings + [f"{m.source.raw_text!r}: {m.reason}" for m in lines if m.needs_review]
     if not lines:
         reasons.append("no order lines found")
     if not order.po_number:
@@ -58,7 +65,7 @@ def process(path: Path, extractor: str, catalogue: Catalogue) -> IntakeResult:
     return IntakeResult(
         customer=order.customer, po_number=order.po_number, lines=lines,
         status="review" if reasons else "auto", reasons=reasons,
-        needed_by=order.needed_by, received=received,
+        warnings=warnings, needed_by=order.needed_by, received=received,
     )
 
 

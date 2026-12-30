@@ -29,6 +29,7 @@ class ExtractedOrder(BaseModel):
     customer: str | None = None
     po_number: str | None = None
     needed_by: str | None = Field(None, description="When the customer wants it, in their own words")
+    problem: str | None = Field(None, description="Why a person must look at the whole order, if they must")
     lines: list[ExtractedLine] = []
 
 
@@ -48,5 +49,6 @@ class IntakeResult(BaseModel):
     lines: list[MatchedLine]
     status: str  # "auto", "review", or "approved" by a person
     reasons: list[str] = []
+    warnings: list[str] = []       # a person must confirm they checked these before approving
     needed_by: str | None = None   # the customer's words
     received: date | None = None   # the email's date, if it has one
